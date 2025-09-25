@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employee Management System</title>
+    <style>
+        /* Global Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f5f5;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        /* Header Styles */
+        header {
+            background-color: #2c3e50;
+            color: white;
+            padding: 1rem 0;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+        
+        .nav-links li {
+            margin-left: 20px;
+        }
+        
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            padding: 5px 10px;
+            border-radius: 3px;
+            transition: background-color 0.3s;
+        }
+        
+        .nav-links a:hover {
+            background-color: #34495e;
+        }
+        
+        /* Form Styles */
+        .form-container {
+            background-color: white;
+            border-radius: 5px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            padding: 30px;
+            margin: 30px auto;
+            max-width: 500px;
+        }
+        
+        .form-title {
+            text-align: center;
+            margin-bottom: 20px;
+            color: #2c3e50;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 600;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 1rem;
+        }
+        
+        .btn {
+            display: inline-block;
+            background-color: #3498db;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: background-color 0.3s;
+        }
+        
+        .btn:hover {
+            background-color: #2980b9;
+        }
+        
+        .btn-danger {
+            background-color: #e74c3c;
+        }
+        
+        .btn-danger:hover {
+            background-color: #c0392b;
+        }
+        
+        .btn-success {
+            background-color: #2ecc71;
+        }
+        
+        .btn-success:hover {
+            background-color: #27ae60;
+        }
+        
+        /* Table Styles */
+        .table-container {
+            background-color: white;
+            border-radius: 5px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            padding: 20px;
+            margin: 30px auto;
+            overflow-x: auto;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        th, td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        th {
+            background-color: #f8f9fa;
+            font-weight: 600;
+        }
+        
+        tr:hover {
+            background-color: #f5f5f5;
+        }
+        
+        .action-buttons {
+            display: flex;
+            gap: 10px;
+        }
+        
+        /* Alert Styles */
+        .alert {
+            padding: 10px 15px;
+            border-radius: 4px;
+            margin-bottom: 20px;
+        }
+        
+        .alert-success {
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        
+        .alert-error {
+            background-color: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        
+        /* Dashboard Styles */
+        .dashboard-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .stat-card {
+            background-color: white;
+            border-radius: 5px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            padding: 20px;
+            text-align: center;
+        }
+        
+        .stat-number {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #3498db;
+        }
+        
+        .stat-label {
+            color: #7f8c8d;
+            font-size: 0.9rem;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .nav-links {
+                margin-top: 15px;
+                justify-content: center;
+            }
+            
+            .nav-links li {
+                margin: 0 10px;
+            }
+            
+            .action-buttons {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-content">
+            <div class="logo">Employee Management System</div>
+            <ul class="nav-links">
+                <li><a href="#" id="dashboard-link">Dashboard</a></li>
+                <li><a href="#" id="employees-link">Employees</a></li>
+                <li><a href="#" id="add-employee-link">Add Employee</a></li>
+                <li><a href="#" id="logout-link">Logout</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <div class="container">
+        <!-- Login Form -->
+        <div id="login-section" class="form-container">
+            <h2 class="form-title">Admin Login</h2>
+            <div id="login-message"></div>
+            <form id="login-form">
+                <div class="form-group">
+                    <label for="username">Username</label>
+                    <input type="text" id="username" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" class="form-control" required>
+                </div>
+                <button type="submit" class="btn">Login</button>
+            </form>
+        </div>
+
+        <!-- Dashboard -->
+        <div id="dashboard-section" style="display: none;">
+            <h2>Dashboard</h2>
+            <div class="dashboard-stats">
+                <div class="stat-card">
+                    <div class="stat-number" id="total-employees">0</div>
+                    <div class="stat-label">Total Employees</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="active-employees">0</div>
+                    <div class="stat-label">Active Employees</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="department-count">0</div>
+                    <div class="stat-label">Departments</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Employee List -->
+        <div id="employees-section" style="display: none;">
+            <h2>Employee List</h2>
+            <div id="employee-message"></div>
+            <div class="table-container">
+                <table id="employees-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Department</th>
+                            <th>Position</th>
+                            <th>Salary</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="employees-table-body">
+                        <!-- Employee data will be loaded here -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Add/Edit Employee Form -->
+        <div id="employee-form-section" style="display: none;">
+            <h2 id="employee-form-title">Add Employee</h2>
+            <div id="employee-form-message"></div>
+            <div class="form-container">
+                <form id="employee-form">
+                    <input type="hidden" id="employee-id">
+                    <div class="form-group">
+                        <label for="name">Full Name</label>
+                        <input type="text" id="name" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="department">Department</label>
+                        <select id="department" class="form-control" required>
+                            <option value="">Select Department</option>
+                            <option value="HR">Human Resources</option>
+                            <option value="IT">Information Technology</option>
+                            <option value="Finance">Finance</option>
+                            <option value="Marketing">Marketing</option>
+                            <option value="Operations">Operations</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="position">Position</label>
+                        <input type="text" id="position" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="salary">Salary</label>
+                        <input type="number" id="salary" class="form-control" min="0" step="0.01" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="status">Status</label>
+                        <select id="status" class="form-control" required>
+                            <option value="Active">Active</option>
+                            <option value="Inactive">Inactive</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <button type="submit" class="btn btn-success" id="save-employee">Save Employee</button>
+                        <button type="button" class="btn" id="cancel-employee">Cancel</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Delete Confirmation Modal -->
+    <div id="delete-modal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.5); z-index: 1000;">
+        <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); background-color: white; padding: 30px; border-radius: 5px; width: 90%; max-width: 400px;">
+            <h3>Confirm Delete</h3>
+            <p>Are you sure you want to delete this employee?</p>
+            <div style="display: flex; justify-content: flex-end; gap: 10px; margin-top: 20px;">
+                <button class="btn" id="cancel-delete">Cancel</button>
+                <button class="btn btn-danger" id="confirm-delete">Delete</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Application State
+        let currentUser = null;
+        let employees = [];
+        let currentEmployeeId = null;
+
+        // DOM Elements
+        const loginSection = document.getElementById('login-section');
+        const dashboardSection = document.getElementById('dashboard-section');
+        const employeesSection = document.getElementById('employees-section');
+        const employeeFormSection = document.getElementById('employee-form-section');
+        const deleteModal = document.getElementById('delete-modal');
+
+        // Navigation Links
+        document.getElementById('dashboard-link').addEventListener('click', showDashboard);
+        document.getElementById('employees-link').addEventListener('click', showEmployees);
+        document.getElementById('add-employee-link').addEventListener('click', showAddEmployeeForm);
+        document.getElementById('logout-link').addEventListener('click', logout);
+
+        // Form Submissions
+        document.getElementById('login-form').addEventListener('submit', handleLogin);
+        document.getElementById('employee-form').addEventListener('submit', handleEmployeeFormSubmit);
+        document.getElementById('cancel-employee').addEventListener('click', cancelEmployeeForm);
+        document.getElementById('cancel-delete').addEventListener('click', cancelDelete);
+        document.getElementById('confirm-delete').addEventListener('click', confirmDelete);
+
+        // Check if user is already logged in
+        checkLoginStatus();
+
+        function checkLoginStatus() {
+            // In a real application, this would check for a valid session/token
+            // For this demo, we'll check localStorage
+            const savedUser = localStorage.getItem('currentUser');
+            if (savedUser) {
+                currentUser = JSON.parse(savedUser);
+                showDashboard();
+            } else {
+                showLogin();
+            }
+        }
+
+        function showLogin() {
+            hideAllSections();
+            loginSection.style.display = 'block';
+        }
+
+        function showDashboard() {
+            if (!currentUser) {
+                showLogin();
+                return;
+            }
+            
+            hideAllSections();
+            dashboardSection.style.display = 'block';
+            updateDashboardStats();
+        }
+
+        function showEmployees() {
+            if (!currentUser) {
+                showLogin();
+                return;
+            }
+            
+            hideAllSections();
+            employeesSection.style.display = 'block';
+            loadEmployees();
+        }
+
+        function showAddEmployeeForm() {
+            if (!currentUser) {
+                showLogin();
+                return;
+            }
+            
+            hideAllSections();
+            employeeFormSection.style.display = 'block';
+            document.getElementById('employee-form-title').textContent = 'Add Employee';
+            document.getElementById('employee-id').value = '';
+            document.getElementById('employee-form').reset();
+        }
+
+        function showEditEmployeeForm(id) {
+            if (!currentUser) {
+                showLogin();
+                return;
+            }
+            
+            const employee = employees.find(emp => emp.id == id);
+            if (employee) {
+                hideAllSections();
+                employeeFormSection.style.display = 'block';
+                document.getElementById('employee-form-title').textContent = 'Edit Employee';
+                document.getElementById('employee-id').value = employee.id;
+                document.getElementById('name').value = employee.name;
+                document.getElementById('email').value = employee.email;
+                document.getElementById('department').value = employee.department;
+                document.getElementById('position').value = employee.position;
+                document.getElementById('salary').value = employee.salary;
+                document.getElementById('status').value = employee.status;
+            }
+        }
+
+        function hideAllSections() {
+            loginSection.style.display = 'none';
+            dashboardSection.style.display = 'none';
+            employeesSection.style.display = 'none';
+            employeeFormSection.style.display = 'none';
+            deleteModal.style.display = 'none';
+        }
+
+        function handleLogin(e) {
+            e.preventDefault();
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            const messageDiv = document.getElementById('login-message');
+            
+            // Simple validation
+            if (!username || !password) {
+                showMessage(messageDiv, 'Please enter both username and password', 'error');
+                return;
+            }
+            
+            // In a real application, this would be a server-side authentication
+            // For this demo, we'll use hardcoded credentials
+            if (username === 'admin' && password === 'admin123') {
+                currentUser = { username: username, role: 'admin' };
+                localStorage.setItem('currentUser', JSON.stringify(currentUser));
+                showDashboard();
+            } else {
+                showMessage(messageDiv, 'Invalid username or password', 'error');
+            }
+        }
+
+        function handleEmployeeFormSubmit(e) {
+            e.preventDefault();
+            const messageDiv = document.getElementById('employee-form-message');
+            
+            // Get form data
+            const id = document.getElementById('employee-id').value;
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const department = document.getElementById('department').value;
+            const position = document.getElementById('position').value;
+            const salary = document.getElementById('salary').value;
+            const status = document.getElementById('status').value;
+            
+            // Validation
+            if (!name || !email || !department || !position || !salary) {
+                showMessage(messageDiv, 'Please fill in all required fields', 'error');
+                return;
+            }
+            
+            if (!isValidEmail(email)) {
+                showMessage(messageDiv, 'Please enter a valid email address', 'error');
+                return;
+            }
+            
+            if (salary <= 0) {
+                showMessage(messageDiv, 'Salary must be a positive number', 'error');
+                return;
+            }
+            
+            // Check if email already exists (for new employees)
+            if (!id && employees.some(emp => emp.email === email)) {
+                showMessage(messageDiv, 'An employee with this email already exists', 'error');
+                return;
+            }
+            
+            // In a real application, this would be a server-side operation
+            if (id) {
+                // Update existing employee
+                const index = employees.findIndex(emp => emp.id == id);
+                if (index !== -1) {
+                    employees[index] = {
+                        id: parseInt(id),
+                        name,
+                        email,
+                        department,
+                        position,
+                        salary: parseFloat(salary),
+                        status
+                    };
+                    localStorage.setItem('employees', JSON.stringify(employees));
+                    showMessage(messageDiv, 'Employee updated successfully', 'success');
+                    setTimeout(() => {
+                        showEmployees();
+                    }, 1500);
+                }
+            } else {
+                // Add new employee
+                const newId = employees.length > 0 ? Math.max(...employees.map(emp => emp.id)) + 1 : 1;
+                const newEmployee = {
+                    id: newId,
+                    name,
+                    email,
+                    department,
+                    position,
+                    salary: parseFloat(salary),
+                    status
+                };
+                employees.push(newEmployee);
+                localStorage.setItem('employees', JSON.stringify(employees));
+                showMessage(messageDiv, 'Employee added successfully', 'success');
+                setTimeout(() => {
+                    showEmployees();
+                }, 1500);
+            }
+        }
+
+        function cancelEmployeeForm() {
+            showEmployees();
+        }
+
+        function loadEmployees() {
+            // In a real application, this would fetch data from a server
+            const savedEmployees = localStorage.getItem('employees');
+            employees = savedEmployees ? JSON.parse(savedEmployees) : [];
+            
+            const tableBody = document.getElementById('employees-table-body');
+            tableBody.innerHTML = '';
+            
+            if (employees.length === 0) {
+                tableBody.innerHTML = '<tr><td colspan="8" style="text-align: center;">No employees found</td></tr>';
+                return;
+            }
+            
+            employees.forEach(employee => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${employee.id}</td>
+                    <td>${employee.name}</td>
+                    <td>${employee.email}</td>
+                    <td>${employee.department}</td>
+                    <td>${employee.position}</td>
+                    <td>$${employee.salary.toFixed(2)}</td>
+                    <td>${employee.status}</td>
+                    <td class="action-buttons">
+                        <button class="btn" onclick="showEditEmployeeForm(${employee.id})">Edit</button>
+                        <button class="btn btn-danger" onclick="showDeleteModal(${employee.id})">Delete</button>
+                    </td>
+                `;
+                tableBody.appendChild(row);
+            });
+        }
+
+        function showDeleteModal(id) {
+            currentEmployeeId = id;
+            deleteModal.style.display = 'block';
+        }
+
+        function cancelDelete() {
+            currentEmployeeId = null;
+            deleteModal.style.display = 'none';
+        }
+
+        function confirmDelete() {
+            if (currentEmployeeId) {
+                // In a real application, this would be a server-side operation
+                employees = employees.filter(emp => emp.id != currentEmployeeId);
+                localStorage.setItem('employees', JSON.stringify(employees));
+                
+                // Show success message
+                const messageDiv = document.getElementById('employee-message');
+                showMessage(messageDiv, 'Employee deleted successfully', 'success');
+                
+                // Reload employee list
+                loadEmployees();
+                
+                // Update dashboard stats
+                updateDashboardStats();
+                
+                // Hide modal
+                deleteModal.style.display = 'none';
+                currentEmployeeId = null;
+            }
+        }
+
+        function updateDashboardStats() {
+            // In a real application, this would fetch data from a server
+            const savedEmployees = localStorage.getItem('employees');
+            const employeesData = savedEmployees ? JSON.parse(savedEmployees) : [];
+            
+            document.getElementById('total-employees').textContent = employeesData.length;
+            document.getElementById('active-employees').textContent = employeesData.filter(emp => emp.status === 'Active').length;
+            
+            // Count unique departments
+            const departments = [...new Set(employeesData.map(emp => emp.department))];
+            document.getElementById('department-count').textContent = departments.length;
+        }
+
+        function logout() {
+            currentUser = null;
+            localStorage.removeItem('currentUser');
+            showLogin();
+        }
+
+        function showMessage(element, message, type) {
+            element.innerHTML = `<div class="alert alert-${type}">${message}</div>`;
+        }
+
+        function isValidEmail(email) {
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            return emailRegex.test(email);
+        }
+
+        // Initialize with some sample data if none exists
+        window.addEventListener('load', function() {
+            const savedEmployees = localStorage.getItem('employees');
+            if (!savedEmployees) {
+                const sampleEmployees = [
+                    {
+                        id: 1,
+                        name: "John Doe",
+                        email: "john.doe@company.com",
+                        department: "IT",
+                        position: "Software Developer",
+                        salary: 75000,
+                        status: "Active"
+                    },
+                    {
+                        id: 2,
+                        name: "Jane Smith",
+                        email: "jane.smith@company.com",
+                        department: "HR",
+                        position: "HR Manager",
+                        salary: 65000,
+                        status: "Active"
+                    },
+                    {
+                        id: 3,
+                        name: "Robert Johnson",
+                        email: "robert.johnson@company.com",
+                        department: "Finance",
+                        position: "Financial Analyst",
+                        salary: 70000,
+                        status: "Active"
+                    }
+                ];
+                localStorage.setItem('employees', JSON.stringify(sampleEmployees));
+            }
+        });
+    </script>
+</body>
+</html>
